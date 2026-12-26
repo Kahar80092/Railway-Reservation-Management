@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railway Reservation Management | Hirakud Express</title>
+<meta name="description" content="Explore a Python occupancy forecast along the Bhubaneswar to Amritsar section of train 20807, using simulated reservations.">
+<link rel="stylesheet" href="style.css">
+<script defer src="results.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#journey">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#006b60"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="10" y="7" width="20" height="22" rx="5"/><path d="M10 19h20M20 7v12M14 29l-4 5m16-5 4 5M14 24h2m8 0h2"/></g></svg>
+      Railway Reservation Management
+    </a>
+    <nav><a href="#journey">Journey</a><a href="#analysis">Model results</a></nav>
+    <a class="download" href="predictions.csv" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export CSV</a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="journey">
+    <div class="heading">
+      <div><div class="eyebrow">20807 · Hirakud Express · Simulation</div>
+      <h1>Bhubaneswar <span>→</span> Amritsar</h1></div>
+      <label for="date">Departure<select id="date"></select></label>
+    </div>
+    <article class="trip">
+      <div class="scene" aria-hidden="true">
+        <div id="train"><img src="train.svg" alt=""></div>
+      </div>
+      <div class="route"><div class="rail"><div id="progress"></div></div><div id="stations"></div></div>
+      <div class="controller">
+        <div aria-live="polite"><div class="eyebrow" id="leg"></div><h2 id="segment"></h2></div>
+        <div class="actions">
+          <button id="previous" aria-label="Previous leg"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="play">Play journey</button>
+          <button id="next" aria-label="Next leg"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <div class="numbers" id="numbers"></div>
+    <div class="panels">
+      <article>
+        <h2>Passengers by leg</h2>
+        <div class="legend"><span>Final count</span><span>7-day forecast</span></div>
+        <div id="profile"></div>
+        <div class="hint">Each code marks the start of a leg. Select a point to explore it.</div>
+      </article>
+      <article>
+        <h2>Seats by class</h2>
+        <div class="hint" id="availability"></div>
+        <div id="classes"></div>
+      </article>
+    </div>
+    <article class="summary">
+      <div><h2>Reservation outcomes</h2><div class="hint">Entire departure, counted once per request</div></div>
+      <div id="totals"></div>
+    </article>
+  </section>
+  <section id="analysis" hidden>
+    <div class="heading"><div><div class="eyebrow">Python &nbsp; / &nbsp; Random forest regression</div>
+    <h1>Seven-day occupancy forecast</h1></div></div>
+    <article>
+      <h2>How many passengers will be on board?</h2>
+      <p>The model forecasts each leg seven days before the train leaves Bhubaneswar. It uses the leg, weekday, month, reserved seats by class and waitlisted demand at that point.</p>
+      <div class="numbers" id="splits"></div>
+      <p id="finding"></p>
+      <div class="scroll"><table><caption>Errors on the 2025 test set</caption>
+        <thead><tr><th>Method</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead>
+        <tbody id="scores"></tbody></table></div>
+      <p class="hint">MAE is the average absolute miss in passengers. RMSE gives larger misses more weight. Higher R² means the forecast explains more of the variation in final counts.</p>
+    </article>
+    <article><img src="legs.png" alt="Average occupancy and mean absolute error by leg. See the data table below.">
+      <p id="peak"></p>
+      <details><summary>View leg statistics</summary><div class="scroll"><table>
+        <thead><tr><th>Leg</th><th>Final mean</th><th>Forecast mean</th><th>MAE</th><th>Full trips</th></tr></thead>
+        <tbody id="detail"></tbody></table></div></details>
+    </article>
+    <article><img src="forecasts.png" alt="Final and predicted mean passenger counts across nine legs on each 2025 departure. Individual data points are available in the CSV.">
+      <p>Each departure contributes nine observations to the error metrics. This chart averages those legs for readability, so overestimates and underestimates can offset each other.</p>
+    </article>
+  </section>
+  <footer><span>Simulated reservations · 10 selected stations · 2025 test set</span>
+  <a href="https://github.com/Kahar80092/Railway-Reservation-Management">Python source &amp; methodology</a></footer>
+</main>
+</body></html>
