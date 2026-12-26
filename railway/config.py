@@ -4,7 +4,6 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-DOCS = ROOT / "docs"
 REPORTS = ROOT / "reports"
 STATIONS = pd.read_csv(DATA / "stations.csv")
 CODES = STATIONS.code.tolist()

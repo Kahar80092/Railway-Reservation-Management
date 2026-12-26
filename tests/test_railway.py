@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from railway.config import CAPACITY, DATA, DOCS, HORIZON, N_LEGS, REPORTS
+from railway.config import CAPACITY, DATA, HORIZON, N_LEGS, REPORTS
 from railway.inventory import aggregate
 from railway.model import FEATURES
 
@@ -61,7 +61,7 @@ class PublishedResultsTest(unittest.TestCase):
     def setUpClass(cls):
         cls.legs = pd.read_csv(DATA / "leg_occupancy.csv", parse_dates=["departure"])
         cls.runs = pd.read_csv(REPORTS / "departures.csv", parse_dates=["departure"])
-        cls.test = pd.read_csv(DOCS / "predictions.csv", parse_dates=["departure"])
+        cls.test = pd.read_csv(REPORTS / "predictions.csv", parse_dates=["departure"])
         cls.report = json.loads((REPORTS / "metrics.json").read_text())
 
     def test_counts(self):

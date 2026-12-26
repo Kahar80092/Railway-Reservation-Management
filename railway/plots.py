@@ -1,4 +1,4 @@
-"""Static figures for GitHub and the dashboard, generated from test rows only."""
+"""Generate static figures from held-out test rows only."""
 import matplotlib
 
 matplotlib.use("Agg")
@@ -6,7 +6,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .config import CAPACITY, DOCS
+from .config import CAPACITY, REPORTS
 
 INK, TEAL, BLUE, MUTED, GRID = "#102b42", "#057e72", "#285aca", "#4c6577", "#e2ebee"
 
@@ -30,7 +30,7 @@ def axes(fig, rect, grid_axis):
 
 
 def save(fig, name):
-    fig.savefig(DOCS / name, dpi=145, facecolor="white", metadata={"Software": "Railway analytics"})
+    fig.savefig(REPORTS / name, dpi=145, facecolor="white", metadata={"Software": "Railway analytics"})
     plt.close(fig)
 
 

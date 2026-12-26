@@ -2,11 +2,9 @@
 
 **How many seats will be occupied on each part of a train journey, seven days from now?** This Python project follows the Bhubaneswar–Amritsar section of the 20807 Hirakud Express. It reconstructs passenger movements, trains a random forest and compares its forecasts with the final passenger counts.
 
-[Open the interactive journey](https://kahar80092.github.io/Railway-Reservation-Management/) · [View the model results](https://kahar80092.github.io/Railway-Reservation-Management/#analysis) · [Download test predictions](https://raw.githubusercontent.com/Kahar80092/Railway-Reservation-Management/main/docs/predictions.csv)
+[Dataset and fields](data/README.md) · [Training and testing code](railway/model.py) · [Test predictions](reports/predictions.csv) · [Evaluation metrics](reports/metrics.json)
 
 > The station sequence is based on the [Hirakud Express timetable](https://www.confirmtkt.com/train-schedule/20807). All 380,771 reservation requests, capacities and outcomes are simulated. The results describe this scenario only.
-
-[![Journey replay showing the train, station controls, passenger forecast and class occupancy](reports/dashboard.png)](https://kahar80092.github.io/Railway-Reservation-Management/)
 
 ## What the analysis found
 
@@ -18,7 +16,7 @@ Across the 156 simulated departures in 2025, **104,386 of 126,491 requests were 
 
 [Class capacity](reports/capacity.csv) · [Monthly breakdown](reports/monthly.csv) · [Leg statistics](reports/by_leg.csv) · [Departure outcomes](reports/departures.csv)
 
-![Mean occupancy and mean absolute error on the nine route legs](docs/legs.png)
+![Mean occupancy and mean absolute error on the nine route legs](reports/legs.png)
 
 ## How the reservations work
 
@@ -50,11 +48,9 @@ The gap keeps the training outcomes earlier than the first test forecast date. T
 
 The forest reduced mean absolute error by **24.0%** relative to the stronger baseline. Predictions are rounded to whole passengers and bounded by capacity. The scores weight each test leg equally. The chart below averages across legs to show each departure, so errors in opposite directions can cancel out.
 
-![Forecast and final mean occupancy by 2025 departure](docs/forecasts.png)
+![Forecast and final mean occupancy by 2025 departure](reports/forecasts.png)
 
 ## Run locally
-
-To explore the saved results, open [docs/index.html](docs/index.html) in a browser after downloading the project. Select a test departure and press **Play journey** or choose a station. **Export CSV** downloads the predictions for all test departures.
 
 To rebuild the analysis, use Python 3.11 and run the following in the repository root.
 
@@ -81,8 +77,8 @@ The [input dataset](data/requests.csv.gz) is included. To regenerate it from see
 | [railway/inventory.py](railway/inventory.py) | Seat allocation and passenger movement |
 | [railway/model.py](railway/model.py) | Forecast features, split, two baselines and random forest |
 | [railway/analysis.py](railway/analysis.py) and [plots.py](railway/plots.py) | Pandas summaries and Matplotlib figures |
-| [reports](reports/) | Evaluation metrics and analysis tables |
-| [docs](docs/) | GitHub Pages dashboard with precomputed Python results |
+| [railway/pipeline.py](railway/pipeline.py) | Runs the full analysis from raw requests to test predictions |
+| [reports](reports/) | Evaluation metrics, test predictions, analysis tables and charts |
 | [tests](tests/) | Python unit and output consistency tests |
 
-The browser displays saved outputs, so it works without a Python server. To evaluate real-world use, replace the simulated requests with authorized, anonymized booking histories and repeat the time-based evaluation on future departures.
+To evaluate real-world use, replace the simulated requests with authorized, anonymized booking histories and repeat the time-based evaluation on future departures.

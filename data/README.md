@@ -39,7 +39,7 @@ At the seven-day cutoff, bookings with at least seven days of lead time are visi
 | boarding, alighting | Confirmed passengers joining and leaving at the start of this leg. Everyone on the last leg leaves at Amritsar. |
 | split | Training, excluded gap or test membership. |
 
-[predictions.csv](../docs/predictions.csv) adds the two baselines (`leg_mean`, `average_pickup`), model prediction (`forecast`), signed error (forecast minus final count) and absolute error for test rows.
+[predictions.csv](../reports/predictions.csv) adds the two baselines (`leg_mean`, `average_pickup`), model prediction (`forecast`), signed error (forecast minus final count) and absolute error for test rows.
 
 [departures.csv](../reports/departures.csv) counts each request once. Occupancy and waitlisted leg counts can include a passenger on multiple legs. Summing them across legs would overstate unique demand.
 
